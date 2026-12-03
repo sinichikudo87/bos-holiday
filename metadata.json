@@ -1,0 +1,6 @@
+{
+  "name": "BosHoliday - Tour Wisata & Rental Mobil Sidoarjo Juanda",
+  "description": "Perencanaan bisnis resmi dan portal layanan BosHoliday: Rental Mobil Sidoarjo Surabaya, Antar Jemput Bandara Juanda, Paket Wisata Bahari Tlocor, dan Candi Pari.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

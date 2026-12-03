@@ -1,0 +1,272 @@
+import type { Metadata } from 'next';
+import './globals.css';
+
+const siteUrl = process.env.APP_URL || 'https://bosholiday.com';
+
+export const metadata: Metadata = {
+  metadataBase: new URL(siteUrl),
+  title: 'BosHoliday - Tour Wisata & Rental Mobil Sidoarjo Juanda',
+  description:
+    'Rental Mobil Sidoarjo Surabaya & Antar Jemput Bandara Juanda 24 Jam bersama BosHoliday. Tersedia paket Tour Bahari Tlocor, Candi Pari & Bromo.',
+  keywords: [
+    'rental mobil sidoarjo',
+    'sewa mobil bandara juanda',
+    'rental mobil juanda murah',
+    'paket wisata sidoarjo',
+    'wisata bahari tlocor sidoarjo',
+    'sewa innova reborn sidoarjo',
+    'sewa hiace sidoarjo surabaya',
+    'sewa elf long sidoarjo',
+    'travel juanda malang batu',
+    'BosHoliday',
+    'BosHoliday trans'
+  ],
+  authors: [{ name: 'BosHoliday Indonesia' }],
+  creator: 'BosHoliday Sidoarjo',
+  publisher: 'BosHoliday',
+  robots: {
+    index: true,
+    follow: true,
+    googleBot: {
+      index: true,
+      follow: true,
+      'max-image-preview': 'large',
+      'max-snippet': -1,
+    },
+  },
+  formatDetection: {
+    telephone: true,
+    email: true,
+    address: true,
+  },
+  openGraph: {
+    title: 'BosHoliday - Tour Wisata & Rental Mobil Sidoarjo Juanda',
+    description:
+      'Partner perjalanan terpercaya di Sidoarjo, Surabaya & Bandara Juanda. Tersedia paket tour wisata, sewa lepas kunci, driver, dan All-In.',
+    url: siteUrl,
+    siteName: 'BosHoliday',
+    locale: 'id_ID',
+    type: 'website',
+    images: [
+      {
+        url: '/assets/fleet/innova-zenix-juanda.webp',
+        width: 1200,
+        height: 630,
+        alt: 'BosHoliday Tour Wisata dan Rental Mobil Sidoarjo Juanda',
+      },
+    ],
+  },
+  twitter: {
+    card: 'summary_large_image',
+    title: 'BosHoliday - Tour Wisata & Rental Mobil Sidoarjo Juanda',
+    description:
+      'Rental Mobil & Paket Tour Sidoarjo Juanda dengan armada bersih, driver ramah, dan free antar-jemput Bandara Juanda.',
+    images: ['/assets/fleet/innova-zenix-juanda.webp'],
+  },
+  alternates: {
+    canonical: siteUrl,
+  },
+};
+
+const jsonLdData = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    {
+      '@type': 'TravelAgency',
+      '@id': 'https://bosholiday.com/#agency',
+      name: 'BosHoliday Tour Sidoarjo',
+      alternateName: 'BosHoliday Wisata Delta',
+      url: siteUrl,
+      logo: `${siteUrl}/assets/logo-bosholiday.webp`,
+      image: `${siteUrl}/assets/fleet/innova-zenix-juanda.webp`,
+      description:
+        'Penyedia paket wisata eksklusif di Kabupaten Sidoarjo, Wisata Bahari Tlocor, Pulau Sarinah, Candi Pari, Sentra Kuliner Bandeng & Kerajinan Tanggulangin, serta tur lanjutan Bromo Malang dengan penjemputan Bandara Juanda.',
+      telephone: '+62-812-9901-9942',
+      email: 'bosholiday10@gmail.com',
+      sameAs: [
+        'https://www.instagram.com/bos_holiday?utm_source=qr&jplx=aG5mam5sZjAxNXFz',
+        'https://www.facebook.com/share/p/1AUkWpGJtC/',
+      ],
+      priceRange: 'Rp 275.000 - Rp 3.600.000',
+      address: {
+        '@type': 'PostalAddress',
+        streetAddress: 'Waru Wedoro Candi RT 2 RW 4',
+        addressLocality: 'Sidoarjo',
+        addressRegion: 'Jawa Timur',
+        postalCode: '61256',
+        addressCountry: 'ID',
+      },
+      geo: {
+        '@type': 'GeoCoordinates',
+        latitude: -7.3596,
+        longitude: 112.7484,
+      },
+      areaServed: [
+        {
+          '@type': 'City',
+          name: 'Sidoarjo',
+        },
+        {
+          '@type': 'City',
+          name: 'Surabaya',
+        },
+        {
+          '@type': 'Airport',
+          name: 'Bandar Udara Internasional Juanda',
+          iataCode: 'SUB',
+        },
+      ],
+      openingHoursSpecification: [
+        {
+          '@type': 'OpeningHoursSpecification',
+          dayOfWeek: [
+            'Monday',
+            'Tuesday',
+            'Wednesday',
+            'Thursday',
+            'Friday',
+            'Saturday',
+            'Sunday',
+          ],
+          opens: '00:00',
+          closes: '23:59',
+        },
+      ],
+    },
+    {
+      '@type': 'AutoRental',
+      '@id': 'https://bosholiday.com/#autorental',
+      name: 'BosHoliday Trans - Rental Mobil Sidoarjo Juanda',
+      alternateName: 'Sewa Mobil BosHoliday',
+      url: siteUrl,
+      logo: `${siteUrl}/assets/logo-bosholiday.webp`,
+      image: `${siteUrl}/assets/fleet/hiace-innova-museum-angkut.webp`,
+      description:
+        'Layanan sewa dan rental mobil terlengkap di Sidoarjo, Surabaya, dan Bandara Internasional Juanda. Melayani paket Lepas Kunci, Mobil + Driver profesional, dan All-Inclusive rute Malang Batu Bromo.',
+      telephone: '+62-812-9901-9942',
+      email: 'bosholiday10@gmail.com',
+      sameAs: [
+        'https://www.instagram.com/bos_holiday?utm_source=qr&jplx=aG5mam5sZjAxNXFz',
+        'https://www.facebook.com/share/p/1AUkWpGJtC/',
+      ],
+      priceRange: 'Rp 600.000 - Rp 3.600.000 / hari',
+      paymentAccepted: 'Cash, Bank Transfer, QRIS',
+      currenciesAccepted: 'IDR',
+      address: {
+        '@type': 'PostalAddress',
+        streetAddress: 'Waru Wedoro Candi RT 2 RW 4',
+        addressLocality: 'Sidoarjo',
+        addressRegion: 'Jawa Timur',
+        postalCode: '61256',
+        addressCountry: 'ID',
+      },
+      geo: {
+        '@type': 'GeoCoordinates',
+        latitude: -7.3596,
+        longitude: 112.7484,
+      },
+      areaServed: [
+        'Sidoarjo',
+        'Surabaya',
+        'Bandara Internasional Juanda',
+        'Gresik',
+        'Mojokerto',
+        'Malang & Batu',
+      ],
+      makesOffer: [
+        {
+          '@type': 'Offer',
+          itemOffered: {
+            '@type': 'Vehicle',
+            name: 'Toyota All New Kijang Innova Reborn',
+            vehicleTransmission: 'Automatic',
+            vehicleSeatingCapacity: 7,
+          },
+          price: '600000',
+          priceCurrency: 'IDR',
+          availability: 'https://schema.org/InStock',
+        },
+        {
+          '@type': 'Offer',
+          itemOffered: {
+            '@type': 'Vehicle',
+            name: 'Toyota Kijang Innova Zenix',
+            vehicleTransmission: 'Automatic CVT',
+            vehicleSeatingCapacity: 7,
+          },
+          price: '750000',
+          priceCurrency: 'IDR',
+          availability: 'https://schema.org/InStock',
+        },
+        {
+          '@type': 'Offer',
+          itemOffered: {
+            '@type': 'Vehicle',
+            name: 'BYD M6 Electric MPV',
+            vehicleTransmission: 'Automatic Electric',
+            vehicleSeatingCapacity: 7,
+          },
+          price: '700000',
+          priceCurrency: 'IDR',
+          availability: 'https://schema.org/InStock',
+        },
+        {
+          '@type': 'Offer',
+          itemOffered: {
+            '@type': 'Vehicle',
+            name: 'Toyota HiAce Premio / Commuter',
+            vehicleTransmission: 'Manual/Automatic',
+            vehicleSeatingCapacity: 15,
+          },
+          price: '950000',
+          priceCurrency: 'IDR',
+          availability: 'https://schema.org/InStock',
+        },
+        {
+          '@type': 'Offer',
+          itemOffered: {
+            '@type': 'Vehicle',
+            name: 'Toyota Alphard / Vellfire VIP',
+            vehicleTransmission: 'Automatic Executive',
+            vehicleSeatingCapacity: 6,
+          },
+          price: '2200000',
+          priceCurrency: 'IDR',
+          availability: 'https://schema.org/InStock',
+        },
+        {
+          '@type': 'Offer',
+          itemOffered: {
+            '@type': 'Vehicle',
+            name: 'Isuzu Elf Long Pariwisata',
+            vehicleTransmission: 'Manual',
+            vehicleSeatingCapacity: 19,
+          },
+          price: '1050000',
+          priceCurrency: 'IDR',
+          availability: 'https://schema.org/InStock',
+        },
+      ],
+    },
+  ],
+};
+
+export default function RootLayout({
+  children,
+}: {
+  children: React.ReactNode;
+}) {
+  return (
+    <html lang="id" className="scroll-smooth">
+      <head>
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLdData) }}
+        />
+      </head>
+      <body className="min-h-screen bg-slate-50 text-slate-800 antialiased selection:bg-amber-400 selection:text-slate-900" suppressHydrationWarning>
+        {children}
+      </body>
+    </html>
+  );
+}
