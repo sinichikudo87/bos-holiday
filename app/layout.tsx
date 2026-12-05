@@ -68,6 +68,11 @@ export const metadata: Metadata = {
   alternates: {
     canonical: siteUrl,
   },
+  icons: {
+    icon: '/favicon.ico',
+    shortcut: '/favicon.ico',
+    apple: '/apple-touch-icon.png',
+  },
   verification: {
     google: 'InRCsrY2ktuObAVuA-08sV5UIi9hPKjAxDEPzlnKAqo',
   },
