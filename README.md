@@ -37,7 +37,7 @@ Website pemasaran resmi **BosHoliday**, penyedia layanan **Tour Wisata Sidoarjo 
    - Template promosi Instagram/Facebook dan pesan *broadcast* WhatsApp yang dapat dikustomisasi dan disalin langsung.
 
 7. **Optimasi Mesin Pencari (SEO)**
-   - Menggunakan Next.js App Router SSR dengan metadata OpenGraph & Twitter Card, `robots.txt` (`/app/robots.ts`), `sitemap.xml` (`/app/sitemap.ts`), serta data terstruktur Schema.org JSON-LD (`TravelAgency` dan `AutoRental`).
+   - Menggunakan Next.js App Router dengan metadata OpenGraph & Twitter Card untuk domain `https://sewamobilvip.com`, `robots.txt` (`/public/robots.txt`), `sitemap.xml` (`/public/sitemap.xml`), `sitemap.txt` (`/public/sitemap.txt`), halaman artikel, 165 halaman lokal area & armada, serta data terstruktur Schema.org JSON-LD (`TravelAgency` dan `AutoRental`).
 
 ---
 
@@ -57,9 +57,7 @@ Website pemasaran resmi **BosHoliday**, penyedia layanan **Tour Wisata Sidoarjo 
 ├── app/
 │   ├── globals.css          # Konfigurasi gaya global Tailwind CSS
 │   ├── layout.tsx           # Root layout, metadata SEO & Schema.org JSON-LD
-│   ├── page.tsx             # Halaman utama website BosHoliday
-│   ├── robots.ts            # Generator /robots.txt
-│   └── sitemap.ts           # Generator /sitemap.xml
+│   └── page.tsx             # Halaman utama website BosHoliday
 ├── components/
 │   ├── AirportTransferSection.tsx  # Seksi layanan antar-jemput Bandara Juanda
 │   ├── CopywritingSection.tsx      # Seksi materi promosi media sosial & WA
@@ -73,6 +71,9 @@ Website pemasaran resmi **BosHoliday**, penyedia layanan **Tour Wisata Sidoarjo 
 │   ├── data.ts              # Data paket wisata, armada, galeri, S&K & copywriting
 │   └── utils.ts             # Fungsi utilitas
 └── public/
+    ├── robots.txt                  # Aturan crawler mesin pencari
+    ├── sitemap.xml                 # Peta situs XML (171 URL)
+    ├── sitemap.txt                 # Peta situs teks (171 URL)
     └── assets/
         ├── logo-bosholiday.webp    # Logo resmi BosHoliday
         └── fleet/                  # Foto armada format .webp

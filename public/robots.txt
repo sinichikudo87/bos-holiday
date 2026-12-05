@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://sewamobilvip.com/sitemap.xml
+Sitemap: https://sewamobilvip.com/sitemap.txt

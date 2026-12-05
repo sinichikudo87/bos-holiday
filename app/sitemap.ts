@@ -1,9 +1,10 @@
 import type { MetadataRoute } from 'next';
 import { getAllSeoSlugs } from '@/lib/seo-routes';
 import { SEO_ARTICLES } from '@/lib/articles';
+import { SITE_URL } from '@/lib/site-url';
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  const baseUrl = process.env.APP_URL || 'https://bosholiday.com';
+  const baseUrl = SITE_URL;
   const lastModified = new Date();
 
   const localRoutes: MetadataRoute.Sitemap = getAllSeoSlugs().map((slug) => ({

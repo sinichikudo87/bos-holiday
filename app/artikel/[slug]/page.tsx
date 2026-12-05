@@ -13,8 +13,7 @@ import {
   Car,
 } from 'lucide-react';
 import { SEO_ARTICLES, getArticleBySlug } from '@/lib/articles';
-
-const siteUrl = process.env.APP_URL || 'https://bosholiday.com';
+import { SITE_URL } from '@/lib/site-url';
 
 export async function generateStaticParams() {
   return SEO_ARTICLES.map((article) => ({ slug: article.slug }));
@@ -29,6 +28,7 @@ export async function generateMetadata({
   const article = getArticleBySlug(slug);
   if (!article) return {};
 
+  const siteUrl = SITE_URL;
   const url = `${siteUrl}/artikel/${article.slug}`;
 
   return {
@@ -77,6 +77,8 @@ export default async function ArticleDetailPage({
   const waHref = `https://wa.me/6281299019942?text=${encodeURIComponent(
     `Halo Admin BosHoliday, saya baru baca artikel "${article.title}". Mau tanya jadwal armada atau paket yang tersedia.`
   )}`;
+
+  const siteUrl = SITE_URL;
 
   const articleJsonLd = {
     '@context': 'https://schema.org',

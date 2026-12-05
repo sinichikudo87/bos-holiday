@@ -1,14 +1,16 @@
 import type { Metadata } from 'next';
 import './globals.css';
 import { getAllKeywordStrings, SEO_LOCATIONS, SEO_VEHICLES } from '@/lib/seo-routes';
+import { SITE_URL } from '@/lib/site-url';
 
-const siteUrl = process.env.APP_URL || 'https://bosholiday.com';
+export async function generateMetadata(): Promise<Metadata> {
+  const siteUrl = SITE_URL;
 
-export const metadata: Metadata = {
-  metadataBase: new URL(siteUrl),
-  title: 'BosHoliday - Tour Wisata & Rental Mobil Sidoarjo Juanda',
-  description:
-    'Rental Mobil Sidoarjo Surabaya & Antar Jemput Bandara Juanda 24 Jam bersama BosHoliday. Tersedia paket Tour Bahari Tlocor, Candi Pari & Bromo.',
+  return {
+    metadataBase: new URL(siteUrl),
+    title: 'BosHoliday - Tour Wisata & Rental Mobil Sidoarjo Juanda',
+    description:
+      'Rental Mobil Sidoarjo Surabaya & Antar Jemput Bandara Juanda 24 Jam bersama BosHoliday. Tersedia paket Tour Bahari Tlocor, Candi Pari & Bromo.',
   keywords: [
     'rental mobil sidoarjo',
     'sewa mobil bandara juanda',
@@ -69,26 +71,31 @@ export const metadata: Metadata = {
     canonical: siteUrl,
   },
   icons: {
-    icon: '/favicon.ico',
-    shortcut: '/favicon.ico',
-    apple: '/apple-touch-icon.png',
+    icon: [
+      { url: '/favicon.ico?v=3', sizes: 'any' },
+      { url: '/icon.png?v=3', type: 'image/png', sizes: '192x192' },
+    ],
+    shortcut: '/favicon.ico?v=3',
+    apple: '/apple-touch-icon.png?v=3',
   },
   verification: {
     google: 'InRCsrY2ktuObAVuA-08sV5UIi9hPKjAxDEPzlnKAqo',
   },
-};
+  };
+}
 
-const jsonLdData = {
-  '@context': 'https://schema.org',
-  '@graph': [
-    {
-      '@type': 'TravelAgency',
-      '@id': 'https://bosholiday.com/#agency',
-      name: 'BosHoliday Tour Sidoarjo',
-      alternateName: 'BosHoliday Wisata Delta',
-      url: siteUrl,
-      logo: `${siteUrl}/assets/logo-bosholiday.webp`,
-      image: `${siteUrl}/assets/fleet/innova-zenix-juanda.webp`,
+function buildJsonLdData(siteUrl: string) {
+  return {
+    '@context': 'https://schema.org',
+    '@graph': [
+      {
+        '@type': 'TravelAgency',
+        '@id': `${siteUrl}/#agency`,
+        name: 'BosHoliday Tour Sidoarjo',
+        alternateName: 'BosHoliday Wisata Delta',
+        url: siteUrl,
+        logo: `${siteUrl}/assets/logo-bosholiday.webp`,
+        image: `${siteUrl}/assets/fleet/innova-zenix-juanda.webp`,
       description:
         'Penyedia paket wisata eksklusif di Kabupaten Sidoarjo, Wisata Bahari Tlocor, Pulau Sarinah, Candi Pari, Sentra Kuliner Bandeng & Kerajinan Tanggulangin, serta tur lanjutan Bromo Malang dengan penjemputan Bandara Juanda.',
       telephone: '+62-812-9901-9942',
@@ -145,7 +152,7 @@ const jsonLdData = {
     },
     {
       '@type': 'AutoRental',
-      '@id': 'https://bosholiday.com/#autorental',
+      '@id': `${siteUrl}/#autorental`,
       name: 'BosHoliday Trans - Rental Mobil Sidoarjo Juanda',
       alternateName: 'Sewa Mobil BosHoliday',
       url: siteUrl,
@@ -267,16 +274,23 @@ const jsonLdData = {
       ],
     },
   ],
-};
+  };
+}
 
 export default function RootLayout({
   children,
 }: {
   children: React.ReactNode;
 }) {
+  const siteUrl = SITE_URL;
+  const jsonLdData = buildJsonLdData(siteUrl);
+
   return (
     <html lang="id" className="scroll-smooth">
       <head>
+        <link rel="icon" href="/favicon.ico?v=3" sizes="any" />
+        <link rel="icon" type="image/png" sizes="192x192" href="/icon.png?v=3" />
+        <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png?v=3" />
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLdData) }}

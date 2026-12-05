@@ -21,8 +21,7 @@ import {
   SEO_LOCATIONS,
   SEO_VEHICLES,
 } from '@/lib/seo-routes';
-
-const siteUrl = process.env.APP_URL || 'https://bosholiday.com';
+import { SITE_URL } from '@/lib/site-url';
 
 export async function generateStaticParams() {
   return getAllSeoSlugs().map((slug) => ({ slug }));
@@ -39,6 +38,7 @@ export async function generateMetadata({
     return {};
   }
 
+  const siteUrl = SITE_URL;
   const { location, vehicle } = parsed;
   const pageUrl = `${siteUrl}/sewa-mobil/${slug}`;
 
@@ -130,6 +130,8 @@ export default async function LocalSeoPage({
     : `Halo Admin BosHoliday, saya butuh layanan ${location.keywordBase}. Mohon info unit yang tersedia.`;
 
   const waHref = `https://wa.me/6281299019942?text=${encodeURIComponent(waMessage)}`;
+
+  const siteUrl = SITE_URL;
 
   const pageJsonLd = {
     '@context': 'https://schema.org',
