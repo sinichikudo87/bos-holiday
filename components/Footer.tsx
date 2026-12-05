@@ -205,6 +205,14 @@ export function Footer({ onNavigateSection }: FooterProps) {
               </li>
               <li>
                 <button
+                  onClick={() => onNavigateSection?.('panduan-perjalanan')}
+                  className="hover:text-amber-400 transition-colors cursor-pointer text-left"
+                >
+                  Panduan &amp; Artikel Wisata
+                </button>
+              </li>
+              <li>
+                <button
                   onClick={() => onNavigateSection?.('materi-promosi')}
                   className="hover:text-amber-400 transition-colors cursor-pointer text-left"
                 >

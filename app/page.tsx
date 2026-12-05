@@ -7,6 +7,7 @@ import { AirportTransferSection } from '@/components/AirportTransferSection';
 import { TourSection } from '@/components/TourSection';
 import { RentalSection } from '@/components/RentalSection';
 import { FleetGallerySection } from '@/components/FleetGallerySection';
+import { ArticlesSection } from '@/components/ArticlesSection';
 import { CopywritingSection } from '@/components/CopywritingSection';
 import { Footer } from '@/components/Footer';
 
@@ -42,7 +43,10 @@ export default function HomePage() {
         {/* Galeri Foto Nyata Armada & Perjalanan */}
         <FleetGallerySection />
 
-        {/* Bagian 3: Promotional Copywriting Suite */}
+        {/* Catatan Perjalanan & Artikel SEO */}
+        <ArticlesSection />
+
+        {/* Promotional Copywriting Suite */}
         <CopywritingSection />
       </main>
 

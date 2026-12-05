@@ -1,5 +1,6 @@
 import type { Metadata } from 'next';
 import './globals.css';
+import { getAllKeywordStrings, SEO_LOCATIONS, SEO_VEHICLES } from '@/lib/seo-routes';
 
 const siteUrl = process.env.APP_URL || 'https://bosholiday.com';
 
@@ -19,7 +20,8 @@ export const metadata: Metadata = {
     'sewa elf long sidoarjo',
     'travel juanda malang batu',
     'BosHoliday',
-    'BosHoliday trans'
+    'BosHoliday trans',
+    ...getAllKeywordStrings(),
   ],
   authors: [{ name: 'BosHoliday Indonesia' }],
   creator: 'BosHoliday Sidoarjo',
@@ -65,6 +67,9 @@ export const metadata: Metadata = {
   },
   alternates: {
     canonical: siteUrl,
+  },
+  verification: {
+    google: 'InRCsrY2ktuObAVuA-08sV5UIi9hPKjAxDEPzlnKAqo',
   },
 };
 
@@ -166,8 +171,7 @@ const jsonLdData = {
         longitude: 112.7484,
       },
       areaServed: [
-        'Sidoarjo',
-        'Surabaya',
+        ...SEO_LOCATIONS.map((loc) => loc.name),
         'Bandara Internasional Juanda',
         'Gresik',
         'Mojokerto',
@@ -246,6 +250,15 @@ const jsonLdData = {
           priceCurrency: 'IDR',
           availability: 'https://schema.org/InStock',
         },
+        ...SEO_VEHICLES.filter((v) => v.slug !== 'elf-long').map((v) => ({
+          '@type': 'Offer',
+          itemOffered: {
+            '@type': 'Vehicle',
+            name: v.name,
+            vehicleTransmission: v.transmission,
+          },
+          availability: 'https://schema.org/InStock',
+        })),
       ],
     },
   ],

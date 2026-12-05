@@ -2,6 +2,8 @@
 
 import React from 'react';
 import Image from 'next/image';
+import Link from 'next/link';
+import { SEO_LOCATIONS } from '@/lib/seo-routes';
 import { 
   Plane, 
   Clock, 
@@ -125,6 +127,23 @@ export function AirportTransferSection() {
             <div className="p-3 bg-slate-800 rounded-xl border border-slate-700/60">
               <span className="font-bold text-amber-400 block mb-1">Juanda &rarr; Bromo Midnight</span>
               <span>Penjemputan Jam 23.00 &rarr; Sunrise Penanjakan</span>
+            </div>
+          </div>
+
+          <div className="mt-5 pt-5 border-t border-slate-700/60">
+            <div className="text-xs font-bold text-slate-300 text-center mb-3">
+              Jangkauan Antar-Jemput Langsung Area Sidoarjo, Juanda &amp; Surabaya
+            </div>
+            <div className="flex flex-wrap items-center justify-center gap-2">
+              {SEO_LOCATIONS.map((loc) => (
+                <Link
+                  key={loc.slug}
+                  href={`/sewa-mobil/${loc.slug}`}
+                  className="px-3 py-1.5 rounded-lg bg-slate-900/80 hover:bg-amber-500 hover:text-slate-950 border border-slate-700 hover:border-amber-500 text-[11px] font-semibold text-slate-300 transition-all"
+                >
+                  Sewa Mobil {loc.name}
+                </Link>
+              ))}
             </div>
           </div>
         </div>
