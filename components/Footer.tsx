@@ -3,16 +3,11 @@
 import React from 'react';
 import Image from 'next/image';
 import { 
-  Car, 
   MapPin, 
   Phone, 
   Mail, 
   Instagram,
-  Facebook,
-  Clock, 
-  ShieldCheck, 
-  Compass,
-  ArrowUp
+  Facebook
 } from 'lucide-react';
 
 interface FooterProps {
@@ -20,9 +15,6 @@ interface FooterProps {
 }
 
 export function Footer({ onNavigateSection }: FooterProps) {
-  const scrollToTop = () => {
-    window.scrollTo({ top: 0, behavior: 'smooth' });
-  };
 
   return (
     <footer className="bg-slate-950 text-slate-400 text-xs border-t border-slate-800">
@@ -189,10 +181,10 @@ export function Footer({ onNavigateSection }: FooterProps) {
             </ul>
           </div>
 
-          {/* Col 5: Informasi & Promo */}
+          {/* Col 5: Informasi & Layanan */}
           <div>
             <h4 className="font-extrabold text-white uppercase tracking-wider text-xs mb-3">
-              Informasi &amp; Promo
+              Informasi &amp; Layanan
             </h4>
             <ul className="space-y-2 text-slate-400">
               <li>
@@ -212,14 +204,6 @@ export function Footer({ onNavigateSection }: FooterProps) {
                 </button>
               </li>
               <li>
-                <button
-                  onClick={() => onNavigateSection?.('materi-promosi')}
-                  className="hover:text-amber-400 transition-colors cursor-pointer text-left"
-                >
-                  Promo &amp; Info Terbaru
-                </button>
-              </li>
-              <li>
                 <a
                   href="https://wa.me/6281299019942?text=Halo%20Admin%20BosHoliday,%20saya%20mau%20tanya%20ketersediaan%20armada%20atau%20paket%20wisata."
                   target="_blank"
@@ -230,14 +214,6 @@ export function Footer({ onNavigateSection }: FooterProps) {
                 </a>
               </li>
             </ul>
-
-            <button
-              onClick={scrollToTop}
-              className="mt-6 flex items-center gap-1.5 text-xs text-slate-300 hover:text-white bg-slate-900 border border-slate-800 px-3 py-1.5 rounded-lg transition-all cursor-pointer"
-            >
-              <ArrowUp className="w-3.5 h-3.5 text-amber-500" />
-              <span>Kembali ke Atas</span>
-            </button>
           </div>
 
         </div>

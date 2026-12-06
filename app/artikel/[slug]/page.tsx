@@ -6,7 +6,6 @@ import { notFound } from 'next/navigation';
 import {
   ArrowLeft,
   Clock,
-  User,
   Phone,
   MapPin,
   ArrowRight,
@@ -14,6 +13,7 @@ import {
 } from 'lucide-react';
 import { SEO_ARTICLES, getArticleBySlug } from '@/lib/articles';
 import { SITE_URL } from '@/lib/site-url';
+import { ThemeToggle } from '@/components/ThemeToggle';
 
 export async function generateStaticParams() {
   return SEO_ARTICLES.map((article) => ({ slug: article.slug }));
@@ -90,7 +90,7 @@ export default async function ArticleDetailPage({
     dateModified: article.publishedAt,
     author: {
       '@type': 'Organization',
-      name: article.author,
+      name: 'BosHoliday',
     },
     publisher: {
       '@type': 'Organization',
@@ -107,36 +107,28 @@ export default async function ArticleDetailPage({
   };
 
   return (
-    <div className="min-h-screen bg-slate-50 text-slate-800">
+    <div className="min-h-screen bg-slate-50 dark:bg-slate-950 text-slate-800 dark:text-slate-100 transition-colors">
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(articleJsonLd) }}
       />
 
       {/* Sticky Top Header */}
-      <header className="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-slate-200">
+      <header className="sticky top-0 z-40 bg-white/95 dark:bg-slate-950/95 backdrop-blur-md border-b border-slate-200 dark:border-slate-800">
         <div className="max-w-4xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-4">
           <Link
             href="/#panduan-perjalanan"
-            className="inline-flex items-center gap-2 text-xs sm:text-sm font-bold text-slate-700 hover:text-amber-600 transition-colors"
+            className="inline-flex items-center gap-2 text-xs sm:text-sm font-bold text-slate-700 dark:text-slate-200 hover:text-amber-600 dark:hover:text-amber-400 transition-colors"
           >
             <ArrowLeft className="w-4 h-4" />
             <span>Kembali ke Beranda</span>
           </Link>
-          <a
-            href={waHref}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="inline-flex items-center gap-2 bg-emerald-600 hover:bg-emerald-700 text-white px-4 py-2 rounded-xl text-xs font-bold shadow-xs transition-all"
-          >
-            <Phone className="w-3.5 h-3.5" />
-            <span>Tanya Admin WA</span>
-          </a>
+          <ThemeToggle />
         </div>
       </header>
 
       <main className="max-w-4xl mx-auto px-4 sm:px-6 py-8 sm:py-12">
-        <article className="bg-white rounded-3xl border border-slate-200 shadow-sm overflow-hidden">
+        <article className="bg-white dark:bg-slate-900 rounded-3xl border border-slate-200 dark:border-slate-800 shadow-sm overflow-hidden">
           {/* Cover Photo */}
           <div className="relative h-56 sm:h-80 w-full bg-slate-900">
             <Image
@@ -151,35 +143,32 @@ export default async function ArticleDetailPage({
 
           <div className="p-6 sm:p-10">
             {/* Meta */}
-            <div className="flex flex-wrap items-center gap-3 text-xs text-slate-500 mb-4">
-              <span className="bg-amber-100 text-amber-800 font-bold px-3 py-1 rounded-full text-[11px] uppercase tracking-wider">
+            <div className="flex flex-wrap items-center gap-3 text-xs text-slate-500 dark:text-slate-400 mb-4">
+              <span className="text-amber-700 dark:text-amber-400 font-extrabold text-[11px] uppercase tracking-wider">
                 {article.category}
               </span>
+              <span>•</span>
               <span className="flex items-center gap-1">
-                <Clock className="w-3.5 h-3.5 text-amber-600" />
+                <Clock className="w-3.5 h-3.5 text-amber-600 dark:text-amber-400" />
                 {article.readTime}
-              </span>
-              <span className="flex items-center gap-1">
-                <User className="w-3.5 h-3.5 text-slate-400" />
-                {article.author}
               </span>
             </div>
 
             {/* Title */}
-            <h1 className="text-2xl sm:text-3xl font-black text-slate-900 tracking-tight leading-snug">
+            <h1 className="text-2xl sm:text-3xl font-black text-slate-900 dark:text-white tracking-tight leading-snug">
               {article.title}
             </h1>
 
-            <p className="mt-4 text-sm sm:text-base text-slate-600 leading-relaxed border-l-4 border-amber-500 pl-4 bg-amber-50/40 py-2 rounded-r-lg">
+            <p className="mt-4 text-sm sm:text-base text-slate-600 dark:text-slate-300 leading-relaxed border-l-4 border-amber-500 pl-4 bg-amber-50/40 dark:bg-amber-500/10 py-2 rounded-r-lg">
               {article.excerpt}
             </p>
 
             {/* Article Body */}
-            <div className="mt-8 space-y-7 text-slate-700 text-sm sm:text-base leading-relaxed">
+            <div className="mt-8 space-y-7 text-slate-700 dark:text-slate-300 text-sm sm:text-base leading-relaxed">
               {article.sections.map((section, idx) => (
                 <section key={idx} className="space-y-3">
                   {section.heading && (
-                    <h2 className="text-lg sm:text-xl font-black text-slate-900 pt-2">
+                    <h2 className="text-lg sm:text-xl font-black text-slate-900 dark:text-white pt-2">
                       {section.heading}
                     </h2>
                   )}
@@ -191,9 +180,9 @@ export default async function ArticleDetailPage({
             </div>
 
             {/* Related Local Service Links */}
-            <div className="mt-10 pt-6 border-t border-slate-200">
-              <div className="text-xs font-extrabold uppercase tracking-wider text-slate-500 mb-3 flex items-center gap-1.5">
-                <MapPin className="w-3.5 h-3.5 text-amber-600" />
+            <div className="mt-10 pt-6 border-t border-slate-200 dark:border-slate-800">
+              <div className="text-xs font-extrabold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-3 flex items-center gap-1.5">
+                <MapPin className="w-3.5 h-3.5 text-amber-600 dark:text-amber-400" />
                 <span>Layanan Terkait Area Sidoarjo &amp; Surabaya</span>
               </div>
               <div className="flex flex-wrap gap-2">
@@ -201,9 +190,9 @@ export default async function ArticleDetailPage({
                   <Link
                     key={link.href}
                     href={link.href}
-                    className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-slate-100 hover:bg-amber-100 text-slate-800 hover:text-amber-900 text-xs font-bold transition-colors"
+                    className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-amber-100 dark:hover:bg-amber-500/20 text-slate-800 dark:text-slate-200 hover:text-amber-900 dark:hover:text-amber-300 text-xs font-bold transition-colors"
                   >
-                    <Car className="w-3.5 h-3.5 text-amber-600" />
+                    <Car className="w-3.5 h-3.5 text-amber-600 dark:text-amber-400" />
                     <span>{link.label}</span>
                   </Link>
                 ))}
@@ -211,7 +200,7 @@ export default async function ArticleDetailPage({
             </div>
 
             {/* Direct CTA Box */}
-            <div className="mt-8 p-6 rounded-2xl bg-slate-900 text-white flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+            <div className="mt-8 p-6 rounded-2xl bg-slate-900 dark:bg-slate-800/90 text-white flex flex-col sm:flex-row sm:items-center justify-between gap-4 border border-slate-800 dark:border-slate-700">
               <div>
                 <h3 className="font-black text-base sm:text-lg">
                   Butuh Mobil atau Paket Tour di Sidoarjo &amp; Juanda?
@@ -235,7 +224,7 @@ export default async function ArticleDetailPage({
 
         {/* Other Articles */}
         <section className="mt-10">
-          <h2 className="text-lg font-black text-slate-900 mb-4">
+          <h2 className="text-lg font-black text-slate-900 dark:text-white mb-4">
             Baca Juga Catatan Perjalanan Lainnya
           </h2>
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
@@ -243,17 +232,17 @@ export default async function ArticleDetailPage({
               <Link
                 key={other.slug}
                 href={`/artikel/${other.slug}`}
-                className="bg-white rounded-2xl p-4 border border-slate-200 hover:border-amber-400 hover:shadow-md transition-all flex flex-col justify-between"
+                className="bg-white dark:bg-slate-900 rounded-2xl p-4 border border-slate-200 dark:border-slate-800 hover:border-amber-400 dark:hover:border-amber-500 hover:shadow-md transition-all flex flex-col justify-between"
               >
                 <div>
-                  <span className="text-[10px] font-bold text-amber-700 uppercase tracking-wider">
+                  <span className="text-[10px] font-bold text-amber-700 dark:text-amber-400 uppercase tracking-wider">
                     {other.category}
                   </span>
-                  <h3 className="font-extrabold text-slate-900 text-sm mt-1 leading-snug line-clamp-2">
+                  <h3 className="font-extrabold text-slate-900 dark:text-white text-sm mt-1 leading-snug line-clamp-2">
                     {other.title}
                   </h3>
                 </div>
-                <div className="mt-3 text-xs font-bold text-amber-700 flex items-center gap-1">
+                <div className="mt-3 text-xs font-bold text-amber-700 dark:text-amber-400 flex items-center gap-1">
                   <span>Baca</span>
                   <ArrowRight className="w-3.5 h-3.5" />
                 </div>

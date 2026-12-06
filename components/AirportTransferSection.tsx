@@ -9,10 +9,6 @@ import {
   Clock, 
   MapPin, 
   CheckCircle2, 
-  ShieldCheck, 
-  Send, 
-  Car,
-  Compass,
   ArrowRight
 } from 'lucide-react';
 
@@ -40,9 +36,6 @@ export function AirportTransferSection() {
         
         {/* Section Header */}
         <div className="text-center max-w-3xl mx-auto mb-10">
-          <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-[11px] sm:text-xs font-bold bg-amber-500/20 text-amber-300 border border-amber-500/30 mb-3 uppercase tracking-wider">
-            <Plane className="w-3.5 h-3.5 text-amber-400" /> Hub Utama Penjemputan BosHoliday
-          </div>
           <h2 className="text-xl sm:text-2xl lg:text-3xl font-black text-white tracking-tight">
             Layanan Spesialis Bandara Internasional Juanda
           </h2>
@@ -69,10 +62,10 @@ export function AirportTransferSection() {
                   />
                 </div>
                 <div className="flex items-center justify-between gap-2 mb-3">
-                  <span className="font-mono text-xs font-bold text-amber-400 bg-amber-500/10 border border-amber-500/20 px-2.5 py-1 rounded-lg">
+                  <h3 className="text-sm font-black text-amber-400">
                     {item.terminal}
-                  </span>
-                  <span className="text-xs text-slate-400 flex items-center gap-1">
+                  </h3>
+                  <span className="text-xs text-slate-400 flex items-center gap-1 shrink-0">
                     <Clock className="w-3 h-3 text-emerald-400" /> Siaga 24 Jam
                   </span>
                 </div>

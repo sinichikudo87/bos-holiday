@@ -39,7 +39,7 @@ export const SEO_LOCATIONS: SeoLocation[] = [
     slug: 'waru-sidoarjo',
     name: 'Waru Sidoarjo',
     keywordBase: 'sewa mobil waru sidoarjo',
-    descriptionNote: 'Dekat dengan pool operasional BosHoliday di Waru Wedoro Candi, menjamin respon pengantaran unit paling cepat di area Waru dan sekitarnya.',
+    descriptionNote: 'Dekat dengan garasi utama BosHoliday di Waru Wedoro Candi, menjamin respon pengantaran unit paling cepat di area Waru dan sekitarnya.',
   },
   {
     slug: 'sedati-sidoarjo',
@@ -63,7 +63,7 @@ export const SEO_LOCATIONS: SeoLocation[] = [
     slug: 'krian-sidoarjo',
     name: 'Krian Sidoarjo',
     keywordBase: 'sewa mobil krian sidoarjo',
-    descriptionNote: 'Siap melayani penyewa perorangan, rombongan keluarga, dan operasional pabrik atau instansi di wilayah Krian, Balongbendo, dan Wonoayu.',
+    descriptionNote: 'Siap melayani penyewa perorangan, rombongan keluarga, dan kebutuhan perjalanan kerja atau instansi di wilayah Krian, Balongbendo, dan Wonoayu.',
   },
   {
     slug: 'aloha-sidoarjo',
@@ -171,7 +171,7 @@ export const SEO_VEHICLES: SeoVehicle[] = [
     name: 'Toyota Hilux',
     keywordTerm: 'hilux',
     altKeywordTerms: ['hilux double cabin'],
-    category: 'Double Cabin / Operasional Proyek',
+    category: 'Double Cabin / Armada Proyek',
     seats: '5 Penumpang',
     transmission: 'Manual / Automatic 4x4',
     image: '/assets/fleet/innova-reborn-hitam.webp',

@@ -9,7 +9,6 @@ import {
   Calendar, 
   CheckCircle2, 
   Send, 
-  Sparkles,
   Shield,
   Star
 } from 'lucide-react';
@@ -58,15 +57,10 @@ export function HeroSection({ onExploreTours, onExploreRental }: HeroSectionProp
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
         
-        {/* Top Tagline Badges */}
-        <div className="flex flex-wrap items-center justify-center gap-2 mb-5 text-center">
-          <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-[11px] sm:text-xs font-semibold bg-amber-500/10 border border-amber-400/30 text-amber-300 backdrop-blur-md">
-            <Sparkles className="w-3.5 h-3.5 text-amber-400" /> Solusi Wisata &amp; Transportasi #1 di Sidoarjo
-          </span>
-          <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-[11px] sm:text-xs font-semibold bg-emerald-500/10 border border-emerald-400/30 text-emerald-300 backdrop-blur-md">
-            <Plane className="w-3.5 h-3.5 text-emerald-400" /> Free Antar-Jemput Bandara Juanda
-          </span>
-        </div>
+        {/* Hero Kicker */}
+        <p className="text-center text-xs font-bold uppercase tracking-widest text-amber-400 mb-3">
+          Sidoarjo • Surabaya • Bandara Juanda
+        </p>
 
         {/* Hero Headline */}
         <div className="text-center max-w-3xl mx-auto mb-8 sm:mb-10">
@@ -98,20 +92,20 @@ export function HeroSection({ onExploreTours, onExploreRental }: HeroSectionProp
         </div>
 
         {/* Interactive Fast Booking Engine */}
-        <div className="max-w-6xl mx-auto bg-white rounded-2xl shadow-2xl p-4 sm:p-6 lg:p-7 text-slate-800 border border-slate-100">
+        <div className="max-w-6xl mx-auto bg-white dark:bg-slate-900 rounded-2xl shadow-2xl p-4 sm:p-6 lg:p-7 text-slate-800 dark:text-slate-100 border border-slate-100 dark:border-slate-800 transition-colors">
           
           {/* Service Selector Tabs */}
-          <div className="flex flex-col sm:flex-row border-b border-slate-200 pb-4 mb-5 gap-2.5 sm:gap-3">
+          <div className="flex flex-col sm:flex-row border-b border-slate-200 dark:border-slate-800 pb-4 mb-5 gap-2.5 sm:gap-3">
             <button
               onClick={() => setServiceType('rental')}
               className={`flex-1 py-2.5 px-4 rounded-xl font-bold text-xs sm:text-sm flex items-center justify-center gap-2 transition-all cursor-pointer ${
                 serviceType === 'rental'
                   ? 'bg-amber-500 text-white shadow-md shadow-amber-500/20'
-                  : 'bg-slate-100 text-slate-600 hover:bg-slate-200'
+                  : 'bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700'
               }`}
             >
               <Car className="w-4 h-4 shrink-0" />
-              <span>Rental Mobil (BosHoliday Trans)</span>
+              <span>Rental Mobil</span>
             </button>
 
             <button
@@ -119,11 +113,11 @@ export function HeroSection({ onExploreTours, onExploreRental }: HeroSectionProp
               className={`flex-1 py-2.5 px-4 rounded-xl font-bold text-xs sm:text-sm flex items-center justify-center gap-2 transition-all cursor-pointer ${
                 serviceType === 'tour'
                   ? 'bg-amber-500 text-white shadow-md shadow-amber-500/20'
-                  : 'bg-slate-100 text-slate-600 hover:bg-slate-200'
+                  : 'bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700'
               }`}
             >
               <MapPin className="w-4 h-4 shrink-0" />
-              <span>Paket Tour (BosHoliday Tour)</span>
+              <span>Paket Tour Wisata</span>
             </button>
           </div>
 
@@ -132,14 +126,14 @@ export function HeroSection({ onExploreTours, onExploreRental }: HeroSectionProp
             
             {/* Lokasi Jemput */}
             <div className="flex flex-col">
-              <label className="text-[11px] font-bold text-slate-600 uppercase tracking-wider mb-1.5 flex items-center gap-1.5 whitespace-nowrap">
-                <MapPin className="w-3.5 h-3.5 text-amber-600 shrink-0" />
+              <label className="text-[11px] font-bold text-slate-600 dark:text-slate-300 uppercase tracking-wider mb-1.5 flex items-center gap-1.5 whitespace-nowrap">
+                <MapPin className="w-3.5 h-3.5 text-amber-600 dark:text-amber-400 shrink-0" />
                 <span>Lokasi Penjemputan</span>
               </label>
               <select
                 value={pickupLocation}
                 onChange={(e) => setPickupLocation(e.target.value)}
-                className="w-full h-11 bg-slate-50 border border-slate-300 rounded-xl px-3 text-xs sm:text-sm font-medium focus:ring-2 focus:ring-amber-500 focus:outline-hidden"
+                className="w-full h-11 bg-slate-50 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 text-slate-800 dark:text-slate-100 rounded-xl px-3 text-xs sm:text-sm font-medium focus:ring-2 focus:ring-amber-500 focus:outline-hidden"
               >
                 <option value="Bandara Juanda Terminal 1 (Kedatangan Domestik)">Bandara Juanda T1</option>
                 <option value="Bandara Juanda Terminal 2 (Internasional)">Bandara Juanda T2</option>
@@ -152,29 +146,29 @@ export function HeroSection({ onExploreTours, onExploreRental }: HeroSectionProp
 
             {/* Tanggal Layanan */}
             <div className="flex flex-col">
-              <label className="text-[11px] font-bold text-slate-600 uppercase tracking-wider mb-1.5 flex items-center gap-1.5 whitespace-nowrap">
-                <Calendar className="w-3.5 h-3.5 text-amber-600 shrink-0" />
+              <label className="text-[11px] font-bold text-slate-600 dark:text-slate-300 uppercase tracking-wider mb-1.5 flex items-center gap-1.5 whitespace-nowrap">
+                <Calendar className="w-3.5 h-3.5 text-amber-600 dark:text-amber-400 shrink-0" />
                 <span>Tanggal Perjalanan</span>
               </label>
               <input
                 type="date"
                 value={selectedDate}
                 onChange={(e) => setSelectedDate(e.target.value)}
-                className="w-full h-11 bg-slate-50 border border-slate-300 rounded-xl px-3 text-xs sm:text-sm font-medium focus:ring-2 focus:ring-amber-500 focus:outline-hidden"
+                className="w-full h-11 bg-slate-50 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 text-slate-800 dark:text-slate-100 rounded-xl px-3 text-xs sm:text-sm font-medium focus:ring-2 focus:ring-amber-500 focus:outline-hidden"
               />
             </div>
 
             {/* Pilihan Unit / Tour */}
             <div className="flex flex-col">
-              <label className="text-[11px] font-bold text-slate-600 uppercase tracking-wider mb-1.5 flex items-center gap-1.5 whitespace-nowrap">
-                {serviceType === 'rental' ? <Car className="w-3.5 h-3.5 text-amber-600 shrink-0" /> : <MapPin className="w-3.5 h-3.5 text-amber-600 shrink-0" />}
+              <label className="text-[11px] font-bold text-slate-600 dark:text-slate-300 uppercase tracking-wider mb-1.5 flex items-center gap-1.5 whitespace-nowrap">
+                {serviceType === 'rental' ? <Car className="w-3.5 h-3.5 text-amber-600 dark:text-amber-400 shrink-0" /> : <MapPin className="w-3.5 h-3.5 text-amber-600 dark:text-amber-400 shrink-0" />}
                 <span>{serviceType === 'rental' ? 'Pilihan Mobil' : 'Pilihan Paket Tour'}</span>
               </label>
               {serviceType === 'rental' ? (
                 <select
                   value={carChoice}
                   onChange={(e) => setCarChoice(e.target.value)}
-                  className="w-full h-11 bg-slate-50 border border-slate-300 rounded-xl px-3 text-xs sm:text-sm font-medium focus:ring-2 focus:ring-amber-500 focus:outline-hidden"
+                  className="w-full h-11 bg-slate-50 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 text-slate-800 dark:text-slate-100 rounded-xl px-3 text-xs sm:text-sm font-medium focus:ring-2 focus:ring-amber-500 focus:outline-hidden"
                 >
                   <option value="Toyota Innova Reborn">Innova Reborn Diesel (VIP Nyaman)</option>
                   <option value="Toyota Kijang Innova Zenix">Innova Zenix (Modern &amp; Senyap)</option>
@@ -187,7 +181,7 @@ export function HeroSection({ onExploreTours, onExploreRental }: HeroSectionProp
                 <select
                   value={tourChoice}
                   onChange={(e) => setTourChoice(e.target.value)}
-                  className="w-full h-11 bg-slate-50 border border-slate-300 rounded-xl px-3 text-xs sm:text-sm font-medium focus:ring-2 focus:ring-amber-500 focus:outline-hidden"
+                  className="w-full h-11 bg-slate-50 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 text-slate-800 dark:text-slate-100 rounded-xl px-3 text-xs sm:text-sm font-medium focus:ring-2 focus:ring-amber-500 focus:outline-hidden"
                 >
                   <option value="Half-Day Jelajah Delta Kilat">Half-Day Tlocor &amp; Sarinah (5-6 Jam)</option>
                   <option value="Full-Day Wonderful Sidoarjo Heritage & Industry">Full-Day Candi &amp; Tanggulangin (10 Jam)</option>
@@ -198,25 +192,25 @@ export function HeroSection({ onExploreTours, onExploreRental }: HeroSectionProp
 
             {/* Nama Pemesan */}
             <div className="flex flex-col">
-              <label className="text-[11px] font-bold text-slate-600 uppercase tracking-wider mb-1.5 whitespace-nowrap">
-                Nama / Instansi <span className="font-semibold text-slate-400 normal-case">(Opsional)</span>
+              <label className="text-[11px] font-bold text-slate-600 dark:text-slate-300 uppercase tracking-wider mb-1.5 whitespace-nowrap">
+                Nama / Instansi
               </label>
               <input
                 type="text"
                 placeholder="Contoh: Witak"
                 value={customerName}
                 onChange={(e) => setCustomerName(e.target.value)}
-                className="w-full h-11 bg-slate-50 border border-slate-300 rounded-xl px-3 text-xs sm:text-sm font-medium focus:ring-2 focus:ring-amber-500 focus:outline-hidden"
+                className="w-full h-11 bg-slate-50 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 text-slate-800 dark:text-slate-100 placeholder:text-slate-400 rounded-xl px-3 text-xs sm:text-sm font-medium focus:ring-2 focus:ring-amber-500 focus:outline-hidden"
               />
             </div>
 
           </div>
 
           {/* Submit to WhatsApp */}
-          <div className="mt-5 pt-4 border-t border-slate-100 flex flex-col sm:flex-row items-center justify-between gap-3 sm:gap-4">
-            <div className="flex flex-wrap items-center justify-center sm:justify-start gap-2 sm:gap-3 text-[11px] sm:text-xs text-slate-500">
-              <span className="flex items-center gap-1 font-semibold text-emerald-700">
-                <CheckCircle2 className="w-4 h-4 text-emerald-600 shrink-0" /> Konfirmasi Cepat Tanpa Antre
+          <div className="mt-5 pt-4 border-t border-slate-100 dark:border-slate-800 flex flex-col sm:flex-row items-center justify-between gap-3 sm:gap-4">
+            <div className="flex flex-wrap items-center justify-center sm:justify-start gap-2 sm:gap-3 text-[11px] sm:text-xs text-slate-500 dark:text-slate-400">
+              <span className="flex items-center gap-1 font-semibold text-emerald-700 dark:text-emerald-400">
+                <CheckCircle2 className="w-4 h-4 text-emerald-600 dark:text-emerald-400 shrink-0" /> Konfirmasi Cepat Tanpa Antre
               </span>
               <span className="hidden sm:inline">•</span>
               <span>Bisa Request Jam Jemput Khusus</span>

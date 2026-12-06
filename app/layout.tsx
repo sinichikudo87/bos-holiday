@@ -2,6 +2,7 @@ import type { Metadata } from 'next';
 import './globals.css';
 import { getAllKeywordStrings, SEO_LOCATIONS, SEO_VEHICLES } from '@/lib/seo-routes';
 import { SITE_URL } from '@/lib/site-url';
+import { ScrollToTopButton } from '@/components/ScrollToTopButton';
 
 export async function generateMetadata(): Promise<Metadata> {
   const siteUrl = SITE_URL;
@@ -295,9 +296,15 @@ export default function RootLayout({
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLdData) }}
         />
+        <script
+          dangerouslySetInnerHTML={{
+            __html: `(function(){try{if(localStorage.getItem('bosholiday-theme')==='dark'){document.documentElement.classList.add('dark');}}catch(e){}})();`,
+          }}
+        />
       </head>
-      <body className="min-h-screen bg-slate-50 text-slate-800 antialiased selection:bg-amber-400 selection:text-slate-900" suppressHydrationWarning>
+      <body className="min-h-screen bg-slate-50 text-slate-800 dark:bg-slate-950 dark:text-slate-100 antialiased selection:bg-amber-400 selection:text-slate-900 transition-colors" suppressHydrationWarning>
         {children}
+        <ScrollToTopButton />
       </body>
     </html>
   );

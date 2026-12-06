@@ -10,7 +10,6 @@ export interface SeoArticle {
   category: string;
   readTime: string;
   publishedAt: string;
-  author: string;
   coverImage: string;
   coverAlt: string;
   keywords: string[];
@@ -27,7 +26,6 @@ export const SEO_ARTICLES: SeoArticle[] = [
     category: 'Panduan Bandara',
     readTime: '4 menit baca',
     publishedAt: '2026-11-28',
-    author: 'Tim Operasional BosHoliday',
     coverImage: '/assets/fleet/innova-zenix-juanda.webp',
     coverAlt: 'Innova Zenix BosHoliday standby di area penjemputan Bandara Juanda',
     keywords: [
@@ -46,7 +44,7 @@ export const SEO_ARTICLES: SeoArticle[] = [
       {
         paragraphs: [
           'Kalau baru pertama kali mendarat di Bandara Internasional Juanda, hal yang paling sering bikin capek justru bukan penerbangannya, melainkan momen setelah ambil bagasi. Banyak penumpang mengira Terminal 1 dan Terminal 2 berada di satu gedung yang sama, padahal jaraknya cukup jauh dan akses jalannya memutar lewat kawasan Sedati.',
-          'Karena garasi operasional kami berada di sekitar Waru dan Sedati, pengemudi kami hampir setiap hari keluar-masuk dua terminal ini. Biasanya mobil sudah diarahkan standby 20 sampai 30 menit sebelum jadwal pesawat menyentuh landasan.',
+          'Karena garasi kami berada di sekitar Waru dan Sedati, pengemudi kami hampir setiap hari keluar-masuk dua terminal ini. Biasanya mobil sudah diarahkan standby 20 sampai 30 menit sebelum jadwal pesawat menyentuh landasan.',
         ],
       },
       {
@@ -79,7 +77,6 @@ export const SEO_ARTICLES: SeoArticle[] = [
     category: 'Tips Rombongan',
     readTime: '5 menit baca',
     publishedAt: '2026-11-25',
-    author: 'Rudi Santoso — Koordinator Armada',
     coverImage: '/assets/fleet/hiace-innova-museum-angkut.webp',
     coverAlt: 'Toyota HiAce Premio dan Innova Reborn BosHoliday saat mengantar rombongan wisata di Batu',
     keywords: [
@@ -131,7 +128,6 @@ export const SEO_ARTICLES: SeoArticle[] = [
     category: 'Wisata Sidoarjo',
     readTime: '5 menit baca',
     publishedAt: '2026-11-22',
-    author: 'Nadia Putri — Tim Tour BosHoliday',
     coverImage: '/assets/fleet/alphard-innova-hotel.webp',
     coverAlt: 'Armada BosHoliday siap melayani perjalanan wisata dan tamu hotel di Sidoarjo Surabaya',
     keywords: [
@@ -177,9 +173,8 @@ export const SEO_ARTICLES: SeoArticle[] = [
     category: 'Tips Sewa Mobil',
     readTime: '4 menit baca',
     publishedAt: '2026-11-18',
-    author: 'Tim Operasional BosHoliday',
     coverImage: '/assets/fleet/byd-m6-ev.webp',
-    coverAlt: 'Unit BYD M6 Electric MPV BosHoliday di pool operasional Sidoarjo',
+    coverAlt: 'Unit BYD M6 Electric MPV BosHoliday di garasi Sidoarjo',
     keywords: [
       'sewa mobil sidoarjo',
       'sewa mobil surabaya avanza',
@@ -223,7 +218,6 @@ export const SEO_ARTICLES: SeoArticle[] = [
     category: 'Rute Luar Kota',
     readTime: '4 menit baca',
     publishedAt: '2026-11-15',
-    author: 'Rudi Santoso — Koordinator Armada',
     coverImage: '/assets/fleet/innova-reborn-hitam.webp',
     coverAlt: 'Toyota Kijang Innova Reborn Hitam BosHoliday andalan rute luar kota Bromo dan Malang',
     keywords: [

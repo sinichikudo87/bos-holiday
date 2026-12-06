@@ -91,7 +91,7 @@ export const TOUR_PACKAGES: TourPackage[] = [
     exclusive: [
       'Biaya makan siang pribadi/kuliner tambahan',
       'Pengeluaran belanja pribadi / oleh-oleh',
-      'Tipping sukarela untuk driver/crew perahu (tidak wajib)'
+      'Tipping sukarela untuk driver/nakhoda perahu (tidak wajib)'
     ],
     estimatedPrice: 'Rp 275.000 - Rp 350.000 / pax (Min. 4-5 pax)',
     recommendedArmada: 'Toyota All New Avanza / Toyota Innova Reborn',
@@ -155,7 +155,7 @@ export const TOUR_PACKAGES: TourPackage[] = [
       'Pusat Olahan Ikan Bandeng & Otak-otak Bandeng Asap Juanda'
     ],
     itinerary: [
-      { time: '09.00 - 09.30', activity: 'Penjemputan & Morning Ice Breaking', notes: 'Penjemputan di titik temu Juanda/Sidoarjo dengan sambutan hangat crew BosHoliday.' },
+      { time: '09.00 - 09.30', activity: 'Penjemputan & Morning Ice Breaking', notes: 'Penjemputan di titik temu Juanda/Sidoarjo dengan sambutan hangat driver BosHoliday.' },
       { time: '09.30 - 10.30', activity: 'Kunjungan Arsitektur Klenteng Tjie Hok Kiong', notes: 'Mengagumi detail ornamen naga, sejarah pecinan Sidoarjo, dan spot foto vintage bernilai seni tinggi.' },
       { time: '10.30 - 12.00', activity: 'Gastronomi Stop 1: Kupang Lontong & Sate Kerang', notes: 'Mencicipi kuliner khas kerang kupang dengan kuah kaldu petis gurih dipadukan perasan jeruk nipis dan sate kerang.' },
       { time: '12.00 - 13.30', activity: 'Workshop Edukasi Kampung Telur Asin Kebonsari', notes: 'Melihat langsung proses pembuatan telur asin asap dan telur asin oven dengan aneka rasa rempah tradisional.' },
@@ -169,7 +169,7 @@ export const TOUR_PACKAGES: TourPackage[] = [
       'Voucher 1 porsi Kupang Lontong + Es Kelapa Muda / Siwalan',
       'Welcome tester telur asin khas Kebonsari',
       'Air mineral botol & tisu basah pembersih tangan',
-      'Dokumentasi foto perjalanan santai oleh crew'
+      'Dokumentasi foto perjalanan selama tur'
     ],
     exclusive: [
       'Belanja oleh-oleh pribadi tambahan',
@@ -322,7 +322,7 @@ export const FLEET_GALLERY: FleetGalleryItem[] = [
   {
     id: 'gal-byd-m6',
     title: 'BYD M6 Electric MPV (Armada Ramah Lingkungan)',
-    location: 'Pool Operasional BosHoliday Sidoarjo – Surabaya',
+    location: 'Garasi BosHoliday Sidoarjo – Surabaya',
     category: 'EV & Modern',
     image: '/assets/fleet/byd-m6-ev.webp',
     caption: 'Pilihan armada mobil listrik terbaru BYD M6 dengan kabin senyap dan kenyamanan modern.'
@@ -338,7 +338,7 @@ export const FLEET_GALLERY: FleetGalleryItem[] = [
   {
     id: 'gal-innova-hitam',
     title: 'Toyota Kijang Innova Reborn Hitam Elegan',
-    location: 'Operasional Kunjungan Dinas & Antar Kota',
+    location: 'Kunjungan Dinas & Antar Kota',
     category: 'Armada VIP',
     image: '/assets/fleet/innova-reborn-hitam.webp',
     caption: 'Innova Reborn hitam terawat mengilap, andalan perjalanan dinas eksekutif & wisata keluarga.'
@@ -346,7 +346,7 @@ export const FLEET_GALLERY: FleetGalleryItem[] = [
   {
     id: 'gal-isuzu-elf',
     title: 'Isuzu Elf Long Pariwisata Rombongan Besar',
-    location: 'Pool Operasional BosHoliday Sidoarjo – Juanda',
+    location: 'Garasi BosHoliday Sidoarjo – Juanda',
     category: 'Tour Wisata',
     image: '/assets/fleet/isuzu-elf-long.webp',
     caption: 'Unit Isuzu Elf Long berkapasitas hingga 19 penumpang untuk rombongan wisata keluarga besar, outing kantor, dan ziarah.'

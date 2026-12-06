@@ -3,7 +3,7 @@
 import React, { useState } from 'react';
 import Image from 'next/image';
 import { FLEET_GALLERY, FleetGalleryItem } from '@/lib/data';
-import { Camera, MapPin, X, Maximize2, Send } from 'lucide-react';
+import { MapPin, X, Maximize2, Send } from 'lucide-react';
 
 export function FleetGallerySection() {
   const [activeCategory, setActiveCategory] = useState<string>('Semua');
@@ -21,9 +21,6 @@ export function FleetGallerySection() {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Section Header */}
         <div className="text-center max-w-3xl mx-auto mb-8 sm:mb-10">
-          <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-[11px] sm:text-xs font-bold bg-amber-500/20 text-amber-300 border border-amber-500/30 mb-3 uppercase tracking-wider">
-            <Camera className="w-3.5 h-3.5 text-amber-400" /> Dokumentasi Asli BosHoliday
-          </div>
           <h2 className="text-xl sm:text-2xl lg:text-3xl font-black text-white tracking-tight">
             Galeri Armada Nyata &amp; Penjemputan Lapangan
           </h2>
@@ -69,9 +66,9 @@ export function FleetGallerySection() {
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-slate-950 via-slate-950/30 to-transparent" />
 
-                {/* Top Badges */}
+                {/* Top Actions */}
                 <div className="absolute top-3 left-3 right-3 flex items-center justify-between gap-2">
-                  <span className="bg-amber-500 text-slate-950 text-[10px] font-black px-2.5 py-1 rounded-full uppercase tracking-wider shadow-sm">
+                  <span className="bg-slate-900/80 backdrop-blur-md text-amber-300 text-[10px] font-bold px-2.5 py-1 rounded-md uppercase tracking-wider">
                     {item.category}
                   </span>
                   <span className="w-8 h-8 rounded-full bg-slate-900/70 backdrop-blur-md text-white flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity border border-white/10">

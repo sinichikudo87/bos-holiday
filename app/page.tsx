@@ -8,7 +8,6 @@ import { TourSection } from '@/components/TourSection';
 import { RentalSection } from '@/components/RentalSection';
 import { FleetGallerySection } from '@/components/FleetGallerySection';
 import { ArticlesSection } from '@/components/ArticlesSection';
-import { CopywritingSection } from '@/components/CopywritingSection';
 import { Footer } from '@/components/Footer';
 
 export default function HomePage() {
@@ -20,7 +19,7 @@ export default function HomePage() {
   };
 
   return (
-    <div className="min-h-screen flex flex-col bg-white text-slate-800">
+    <div className="min-h-screen flex flex-col bg-white text-slate-800 dark:bg-slate-950 dark:text-slate-100 transition-colors">
       {/* Top Navbar */}
       <Navbar onNavigateSection={scrollToSection} />
 
@@ -45,9 +44,6 @@ export default function HomePage() {
 
         {/* Catatan Perjalanan & Artikel SEO */}
         <ArticlesSection />
-
-        {/* Promotional Copywriting Suite */}
-        <CopywritingSection />
       </main>
 
       {/* Global Footer */}

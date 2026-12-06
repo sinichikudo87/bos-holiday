@@ -6,13 +6,13 @@ import {
   Car, 
   Compass, 
   Plane, 
-  Phone, 
   ShieldCheck,
   Menu,
   X,
   Instagram,
   Facebook
 } from 'lucide-react';
+import { ThemeToggle } from '@/components/ThemeToggle';
 
 interface NavbarProps {
   onNavigateSection?: (sectionId: string) => void;
@@ -27,7 +27,7 @@ export function Navbar({ onNavigateSection }: NavbarProps) {
   };
 
   return (
-    <header className="sticky top-0 z-50 bg-white/95 backdrop-blur-md border-b border-slate-200 shadow-xs transition-all">
+    <header className="sticky top-0 z-50 bg-white/95 dark:bg-slate-950/95 backdrop-blur-md border-b border-slate-200 dark:border-slate-800 shadow-xs transition-colors">
       {/* Top Banner Notice */}
       <div className="bg-gradient-to-r from-amber-600 via-orange-600 to-amber-700 text-white text-xs py-1.5 px-4">
         <div className="max-w-7xl mx-auto flex items-center justify-between">
@@ -77,21 +77,23 @@ export function Navbar({ onNavigateSection }: NavbarProps) {
             onClick={() => handleNavClick('hero')}
             className="flex items-center gap-3 cursor-pointer group shrink-0"
           >
-            <Image
-              src="/assets/logo-bosholiday.webp"
-              alt="BosHoliday Car Rental Indonesia"
-              width={432}
-              height={143}
-              className="h-11 sm:h-14 w-auto object-contain group-hover:scale-[1.02] transition-transform"
-              priority
-              referrerPolicy="no-referrer"
-            />
-            <div className="hidden md:flex flex-col border-l border-slate-200 pl-3">
-              <span className="bg-amber-100 text-amber-800 text-[10px] font-bold px-2 py-0.5 rounded-full uppercase tracking-wider w-max">
+            <div className="dark:bg-white dark:rounded-xl dark:px-2.5 dark:py-1 transition-colors">
+              <Image
+                src="/assets/logo-bosholiday.webp"
+                alt="BosHoliday Car Rental Indonesia"
+                width={432}
+                height={143}
+                className="h-11 sm:h-14 w-auto object-contain group-hover:scale-[1.02] transition-transform"
+                priority
+                referrerPolicy="no-referrer"
+              />
+            </div>
+            <div className="hidden md:flex flex-col border-l border-slate-200 dark:border-slate-700 pl-3">
+              <span className="text-[11px] font-bold text-amber-700 dark:text-amber-400 uppercase tracking-wider">
                 Sidoarjo &amp; Juanda
               </span>
-              <p className="text-[11px] text-slate-500 font-medium mt-0.5">
-                Tour Wisata Delta &amp; Rental Mobil Terpercaya
+              <p className="text-[11px] text-slate-500 dark:text-slate-400 font-medium">
+                Tour Wisata &amp; Rental Mobil
               </p>
             </div>
           </div>
@@ -100,47 +102,38 @@ export function Navbar({ onNavigateSection }: NavbarProps) {
           <nav className="hidden lg:flex items-center gap-1 xl:gap-2">
             <button
               onClick={() => handleNavClick('paket-wisata')}
-              className="px-3.5 py-2 text-sm font-semibold text-slate-700 hover:text-amber-600 hover:bg-amber-50/70 rounded-xl transition-colors flex items-center gap-1.5 cursor-pointer"
+              className="px-3.5 py-2 text-sm font-semibold text-slate-700 dark:text-slate-200 hover:text-amber-600 dark:hover:text-amber-400 hover:bg-amber-50/70 dark:hover:bg-slate-800 rounded-xl transition-colors flex items-center gap-1.5 cursor-pointer"
             >
-              <Compass className="w-4 h-4 text-amber-600" />
+              <Compass className="w-4 h-4 text-amber-600 dark:text-amber-400" />
               <span>Paket Wisata</span>
             </button>
 
             <button
               onClick={() => handleNavClick('rental-mobil')}
-              className="px-3.5 py-2 text-sm font-semibold text-slate-700 hover:text-amber-600 hover:bg-amber-50/70 rounded-xl transition-colors flex items-center gap-1.5 cursor-pointer"
+              className="px-3.5 py-2 text-sm font-semibold text-slate-700 dark:text-slate-200 hover:text-amber-600 dark:hover:text-amber-400 hover:bg-amber-50/70 dark:hover:bg-slate-800 rounded-xl transition-colors flex items-center gap-1.5 cursor-pointer"
             >
-              <Car className="w-4 h-4 text-amber-600" />
+              <Car className="w-4 h-4 text-amber-600 dark:text-amber-400" />
               <span>Rental Mobil</span>
             </button>
 
             <button
               onClick={() => handleNavClick('bandara-juanda')}
-              className="px-3.5 py-2 text-sm font-semibold text-slate-700 hover:text-amber-600 hover:bg-amber-50/70 rounded-xl transition-colors flex items-center gap-1.5 cursor-pointer"
+              className="px-3.5 py-2 text-sm font-semibold text-slate-700 dark:text-slate-200 hover:text-amber-600 dark:hover:text-amber-400 hover:bg-amber-50/70 dark:hover:bg-slate-800 rounded-xl transition-colors flex items-center gap-1.5 cursor-pointer"
             >
-              <Plane className="w-4 h-4 text-amber-600" />
+              <Plane className="w-4 h-4 text-amber-600 dark:text-amber-400" />
               <span>Antar-Jemput Juanda</span>
             </button>
 
           </nav>
 
-          {/* Right Action: Clean WhatsApp CTA + Mobile Menu Button */}
-          <div className="flex items-center gap-3">
-            {/* Direct WhatsApp Call */}
-            <a
-              href="https://wa.me/6281299019942?text=Halo%20BosHoliday,%20saya%20tertarik%20dengan%20layanan%20Tour%20dan%20Rental%20Mobil%20Sidoarjo"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 bg-emerald-600 hover:bg-emerald-700 text-white px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold shadow-sm shadow-emerald-600/20 transition-all hover:scale-[1.02]"
-            >
-              <Phone className="w-4 h-4" />
-              <span>Pesan via WhatsApp</span>
-            </a>
+          {/* Right Action: Theme Toggle + Mobile Menu Button */}
+          <div className="flex items-center gap-2.5">
+            <ThemeToggle />
 
             {/* Mobile Menu Hamburger */}
             <button
               onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-              className="lg:hidden p-2 text-slate-700 hover:text-amber-600 hover:bg-slate-100 rounded-xl transition-colors cursor-pointer"
+              className="lg:hidden p-2 text-slate-700 dark:text-slate-200 hover:text-amber-600 dark:hover:text-amber-400 hover:bg-slate-100 dark:hover:bg-slate-800 rounded-xl transition-colors cursor-pointer"
               aria-label="Toggle menu"
             >
               {mobileMenuOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
@@ -152,30 +145,30 @@ export function Navbar({ onNavigateSection }: NavbarProps) {
 
       {/* Mobile Drawer Menu */}
       {mobileMenuOpen && (
-        <div className="lg:hidden bg-white border-t border-slate-200 px-4 pt-3 pb-6 space-y-2 shadow-lg animate-fadeIn">
+        <div className="lg:hidden bg-white dark:bg-slate-950 border-t border-slate-200 dark:border-slate-800 px-4 pt-3 pb-6 space-y-2 shadow-lg animate-fadeIn">
           <button
             onClick={() => handleNavClick('paket-wisata')}
-            className="w-full text-left px-4 py-2.5 text-sm font-semibold text-slate-800 hover:bg-amber-50 rounded-xl flex items-center gap-2.5"
+            className="w-full text-left px-4 py-2.5 text-sm font-semibold text-slate-800 dark:text-slate-100 hover:bg-amber-50 dark:hover:bg-slate-800 rounded-xl flex items-center gap-2.5"
           >
-            <Compass className="w-4 h-4 text-amber-600" />
+            <Compass className="w-4 h-4 text-amber-600 dark:text-amber-400" />
             <span>Paket Wisata Sidoarjo</span>
           </button>
           <button
             onClick={() => handleNavClick('rental-mobil')}
-            className="w-full text-left px-4 py-2.5 text-sm font-semibold text-slate-800 hover:bg-amber-50 rounded-xl flex items-center gap-2.5"
+            className="w-full text-left px-4 py-2.5 text-sm font-semibold text-slate-800 dark:text-slate-100 hover:bg-amber-50 dark:hover:bg-slate-800 rounded-xl flex items-center gap-2.5"
           >
-            <Car className="w-4 h-4 text-amber-600" />
+            <Car className="w-4 h-4 text-amber-600 dark:text-amber-400" />
             <span>Rental Mobil (BosHoliday Trans)</span>
           </button>
           <button
             onClick={() => handleNavClick('bandara-juanda')}
-            className="w-full text-left px-4 py-2.5 text-sm font-semibold text-slate-800 hover:bg-amber-50 rounded-xl flex items-center gap-2.5"
+            className="w-full text-left px-4 py-2.5 text-sm font-semibold text-slate-800 dark:text-slate-100 hover:bg-amber-50 dark:hover:bg-slate-800 rounded-xl flex items-center gap-2.5"
           >
-            <Plane className="w-4 h-4 text-amber-600" />
+            <Plane className="w-4 h-4 text-amber-600 dark:text-amber-400" />
             <span>Antar-Jemput Bandara Juanda</span>
           </button>
           
-          <div className="pt-3 border-t border-slate-100 space-y-2">
+          <div className="pt-3 border-t border-slate-100 dark:border-slate-800 space-y-2">
             <div className="grid grid-cols-2 gap-2">
               <a
                 href="https://www.instagram.com/bos_holiday?utm_source=qr&jplx=aG5mam5sZjAxNXFz"
