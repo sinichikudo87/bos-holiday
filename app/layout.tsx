@@ -194,10 +194,10 @@ function buildJsonLdData(siteUrl: string) {
         {
           '@type': 'Offer',
           itemOffered: {
-            '@type': 'Vehicle',
-            name: 'Toyota All New Kijang Innova Reborn',
-            vehicleTransmission: 'Automatic',
-            vehicleSeatingCapacity: 7,
+            '@type': 'Service',
+            name: 'Sewa Toyota All New Kijang Innova Reborn',
+            serviceType: 'Rental Mobil',
+            description: 'Automatic • Kapasitas 7 Penumpang',
           },
           price: '600000',
           priceCurrency: 'IDR',
@@ -206,10 +206,10 @@ function buildJsonLdData(siteUrl: string) {
         {
           '@type': 'Offer',
           itemOffered: {
-            '@type': 'Vehicle',
-            name: 'Toyota Kijang Innova Zenix',
-            vehicleTransmission: 'Automatic CVT',
-            vehicleSeatingCapacity: 7,
+            '@type': 'Service',
+            name: 'Sewa Toyota Kijang Innova Zenix',
+            serviceType: 'Rental Mobil',
+            description: 'Automatic CVT • Kapasitas 7 Penumpang',
           },
           price: '750000',
           priceCurrency: 'IDR',
@@ -218,10 +218,10 @@ function buildJsonLdData(siteUrl: string) {
         {
           '@type': 'Offer',
           itemOffered: {
-            '@type': 'Vehicle',
-            name: 'BYD M6 Electric MPV',
-            vehicleTransmission: 'Automatic Electric',
-            vehicleSeatingCapacity: 7,
+            '@type': 'Service',
+            name: 'Sewa BYD M6 Electric MPV',
+            serviceType: 'Rental Mobil',
+            description: 'Automatic Electric • Kapasitas 7 Penumpang',
           },
           price: '700000',
           priceCurrency: 'IDR',
@@ -230,10 +230,10 @@ function buildJsonLdData(siteUrl: string) {
         {
           '@type': 'Offer',
           itemOffered: {
-            '@type': 'Vehicle',
-            name: 'Toyota HiAce Premio / Commuter',
-            vehicleTransmission: 'Manual/Automatic',
-            vehicleSeatingCapacity: 15,
+            '@type': 'Service',
+            name: 'Sewa Toyota HiAce Premio / Commuter',
+            serviceType: 'Rental Mobil',
+            description: 'Manual/Automatic • Kapasitas 15 Penumpang',
           },
           price: '950000',
           priceCurrency: 'IDR',
@@ -242,10 +242,10 @@ function buildJsonLdData(siteUrl: string) {
         {
           '@type': 'Offer',
           itemOffered: {
-            '@type': 'Vehicle',
-            name: 'Toyota Alphard / Vellfire VIP',
-            vehicleTransmission: 'Automatic Executive',
-            vehicleSeatingCapacity: 6,
+            '@type': 'Service',
+            name: 'Sewa Toyota Alphard / Vellfire VIP',
+            serviceType: 'Rental Mobil',
+            description: 'Automatic Executive • Kapasitas 6 Penumpang',
           },
           price: '2200000',
           priceCurrency: 'IDR',
@@ -254,25 +254,29 @@ function buildJsonLdData(siteUrl: string) {
         {
           '@type': 'Offer',
           itemOffered: {
-            '@type': 'Vehicle',
-            name: 'Isuzu Elf Long Pariwisata',
-            vehicleTransmission: 'Manual',
-            vehicleSeatingCapacity: 19,
+            '@type': 'Service',
+            name: 'Sewa Isuzu Elf Long Pariwisata',
+            serviceType: 'Rental Mobil',
+            description: 'Manual • Kapasitas 19 Penumpang',
           },
           price: '1050000',
           priceCurrency: 'IDR',
           availability: 'https://schema.org/InStock',
         },
-        ...SEO_VEHICLES.filter((v) => v.slug !== 'elf-long').map((v) => ({
+      ],
+      hasOfferCatalog: {
+        '@type': 'OfferCatalog',
+        name: 'Katalog Layanan Sewa Mobil BosHoliday',
+        itemListElement: SEO_VEHICLES.filter((v) => v.slug !== 'elf-long').map((v) => ({
           '@type': 'Offer',
           itemOffered: {
-            '@type': 'Vehicle',
-            name: v.name,
-            vehicleTransmission: v.transmission,
+            '@type': 'Service',
+            name: `Sewa ${v.name}`,
+            serviceType: 'Rental Mobil',
+            description: `${v.category} • ${v.transmission} • ${v.seats}`,
           },
-          availability: 'https://schema.org/InStock',
         })),
-      ],
+      },
     },
   ],
   };
